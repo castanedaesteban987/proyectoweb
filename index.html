@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subir Video</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="file"] {
+            margin-top: 15px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #estado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Subir Video</h2>
+        <p>Elige un video desde tu celular:</p>
+
+        <input id="videoInput" type="file" accept="video/*" />
+
+        <button onclick="validarVideo()">Continuar</button>
+
+        <div id="estado"></div>
+    </div>
+
+    <script>
+        function validarVideo() {
+            const input = document.getElementById("videoInput");
+            const estado = document.getElementById("estado");
+
+            if (!input.files.length) {
+                estado.textContent = "⚠️ No has seleccionado ningún video.";
+                estado.style.color = "red";
+                return;
+            }
+
+            const archivo = input.files[0];
+
+            // Validación inicial del paso 1
+            if (!archivo.type.startsWith("video/")) {
+                estado.textContent = "❌ El archivo seleccionado no es un video.";
+                estado.style.color = "red";
+                return;
+            }
+
+            estado.textContent = "✔️ Video seleccionado correctamente.";
+            estado.style.color = "green";
+        }
+    </script>
+</body>
+</html>
